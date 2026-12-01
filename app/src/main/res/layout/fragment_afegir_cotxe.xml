@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <EditText
+            android:id="@+id/editTextMarca"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Marca"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/editTextAny"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Any"
+            android:inputType="number" />
+
+        <EditText
+            android:id="@+id/editTextCombustible"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Combustible"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/editTextCavalls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Cavalls"
+            android:inputType="number" />
+
+        <CheckBox
+            android:id="@+id/checkBoxTractor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="És un tractor" />
+
+        <Button
+            android:id="@+id/buttonInsert"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Afegir" />
+
+        <Button
+            android:id="@+id/buttonGoToLlistar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Veure llistat" />
+    </LinearLayout>
+</layout>

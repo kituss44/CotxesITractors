@@ -3,48 +3,31 @@ package com.marcromagueradam.cotxesitractors
 import android.content.Context
 import androidx.lifecycle.LiveData
 import com.marcromagueradam.cotxesitractors.data.Cotxe
+import com.marcromagueradam.cotxesitractors.data.Tractor
 import com.marcromagueradam.cotxesitractors.data.dataBase
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers.IO
-import kotlinx.coroutines.launch
+import kotlin.concurrent.thread
 
-class Repositori {
-    companion object {
-        var repositori_database: dataBase? = null
+object Repositori {
 
-        var cotxes: LiveData<List<Cotxe>>? = null
-
-        //funció per a inicialitzar la BD
-
-        fun initializeDB(context: Context): dataBase {
-            return dataBase.getDatabase(context)
+    // Room no deixa inserir al fil principal, per això usem un fil apart
+    fun inserirCotxe(context: Context, cotxe: Cotxe) {
+        thread {
+            dataBase.getDatabase(context).cotxeDao().afegirCotxe(cotxe)
         }
+    }
 
-        //TODO:funcio qyue cridi a l'insert
-
-        fun inserirCotxe(context: Context, cotxe: Cotxe) {
-
-            //Connectar la BD
-            repositori_database = initializeDB(context)
-
-            CoroutineScope(IO).launch {
-                repositori_database!!.cotxeDao().afegirCotxe(cotxe)
-            }
+    fun inserirTractor(context: Context, tractor: Tractor) {
+        thread {
+            dataBase.getDatabase(context).tractorDao().afegirTractor(tractor)
         }
+    }
 
-        //TODO:funcio que torni la select
+    // El LiveData ja s'executa en segon pla, no cal fil
+    fun obtenirCotxes(context: Context): LiveData<List<Cotxe>> {
+        return dataBase.getDatabase(context).cotxeDao().obtenirCotxes()
+    }
 
-        fun obtenirCotxes(context: Context): LiveData<List<Cotxe>>? {
-            //Connectar la BD
-            repositori_database = initializeDB(context)
-
-            CoroutineScope(IO).launch {
-                cotxes = repositori_database!!.cotxeDao().obtenirCotxes()
-            }
-
-            return cotxes
-
-        }
-
+    fun obtenirTractors(context: Context): LiveData<List<Tractor>> {
+        return dataBase.getDatabase(context).tractorDao().obtenirTractors()
     }
 }

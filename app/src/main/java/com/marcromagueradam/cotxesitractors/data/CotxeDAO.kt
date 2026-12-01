@@ -9,15 +9,11 @@ import androidx.room.Query
 @Dao
 interface CotxeDAO {
 
-    //Consultes
-
+    // Consultes
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     fun afegirCotxe(cotxe: Cotxe)
 
-
-    //select all
+    // select all
     @Query("SELECT * FROM Car ORDER BY year DESC")
     fun obtenirCotxes(): LiveData<List<Cotxe>>
-
-
 }
